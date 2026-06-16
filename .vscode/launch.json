@@ -2,12 +2,25 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Next.js: Debug Full Stack (F5)",
+      "name": "Next.js: Run Dev Server (F5)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "console": "integratedTerminal",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "- Local:\\s+(https?://localhost:\\d+)"
+      }
+    },
+    {
+      "name": "Next.js: Debug Full Stack",
       "type": "node",
       "request": "launch",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 9229,
+      "console": "integratedTerminal",
       "serverReadyAction": {
         "action": "debugWithChrome",
         "pattern": "- Local:\\s+(https?://localhost:\\d+)",
@@ -21,6 +34,7 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 9229,
+      "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**", "node_modules/**"]
     },
     {
